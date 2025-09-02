@@ -1,18 +1,6 @@
 #include <stdio.h>
 
 void draw(int * c1, int *c2, int *ballx, int * bally, int * rocket1, int * rocket2){
-    // for (int k = 0; k < 80; k++){
-    //     if (k == 38 ){
-    //         printf("%d", *c1);
-    //     }
-    //     else if (k == 41 ){
-    //         printf("%d", *c2);
-    //     }
-    //     else {
-    //         printf(" ");
-    //     }
-    // }
-    // printf("\n");
     for (int a = 0; a < 80; a++){
         printf("-");
     }

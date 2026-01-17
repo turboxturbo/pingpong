@@ -1,30 +1,47 @@
 #include <stdio.h>
+#include <unistd.h> 
+#include <ncurses.h>
 
 void draw(int * c1, int *c2, int *ballx, int * bally, int * rocket1, int * rocket2){
-    for (int a = 0; a < 80; a++){
-        printf("-");
+    clear();
+    for(int i = 0; i < 80; i++) 
+    {
+        mvprintw(0, i, "-");
     }
     printf("\n");
-    for (int i = 0; i < 25; i++){
-        for (int j = 0; j < 80; j++){
-            if ((j == 10) && (i == *rocket1 || i == *rocket1+1 || i == *rocket1+2) || (j == 70) && (i == *rocket2 || i == *rocket2+1 || i == *rocket2+2)){
-                printf("|");
-            }
-            else if (i == *bally && j == *ballx){
-                printf("o");
-            }
-            else if (j == 38 && i == 2 ){
-                printf("%d", *c1);
-            }
-            else if (j == 41 && i == 2){
-                printf("%d", *c2);
-            }
-            else {
-                printf(" ");
-            }
-        }
-        printf("\n");
+    // for (int i = 0; i < 25; i++){
+    //     for (int j = 0; j < 80; j++){
+    //         if ((j == 10) && (i == *rocket1 || i == *rocket1+1 || i == *rocket1+2) || (j == 70) && (i == *rocket2 || i == *rocket2+1 || i == *rocket2+2)){
+    //             printf("|");
+    //         }
+    //         else if (i == *bally && j == *ballx){
+    //             printf("o");
+    //         }
+    //         else if (j == 38 && i == 2 ){
+    //             printf("%d", *c1);
+    //         }
+    //         else if (j == 41 && i == 2){
+    //             printf("%d", *c2);
+    //         }
+    //         else {
+    //             printf(" ");
+    //         }
+    //     }
+    //     printf("\n");
+    // }
+    mvprintw(2, 38, "%d", c1);
+    mvprintw(2, 41, "%d", c2);
+    attron(COLOR_PAIR(1));
+    for(int k = 0; k < 3; k++) {
+        mvprintw(rocket1+k, 10, "|");
+        mvprintw(rocket2+k, 70, "|");
     }
+    attroff(COLOR_PAIR(1));
+    attron(COLOR_PAIR(2));
+    mvprintw(bally, ballx, "o");
+    attroff(COLOR_PAIR(2));
+    
+    refresh();
 }
 
 void start1(int * ballx, int * bally, int * rocket1, int * rocket2, int * dx, int * dy){
@@ -100,9 +117,13 @@ int main(){
     int rocket1 = 12;
     int rocket2 = 12;
     while (c1 != 5 && c2 != 5){
+        system("clear");
         draw(&c1, &c2, &ballx, &bally, &rocket1, &rocket2);
-        moverocket(&c1, &c2, &ballx, &bally, &rocket1, &rocket2, &dx, &dy);
+        if (kbhit()){
+            moverocket(&c1, &c2, &ballx, &bally, &rocket1, &rocket2, &dx, &dy);
+        }
         moveball(&c1, &c2, &ballx, &bally, &rocket1, &rocket2, &dx, &dy);
+        usleep(80000);
     }
     if (c1 == 5){
         printf("Win c1\n");
@@ -113,4 +134,4 @@ int main(){
     
     return 0;
 }
-
+//gcc pong.c -o pong -lncurses
